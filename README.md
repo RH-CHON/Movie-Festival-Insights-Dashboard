@@ -1,9 +1,60 @@
-# Movie_Festival
+# Movie-Festival-Insights-Dashboard
 
-# Entity Relationship Diagram
+> **Note:** This full-stack application was originally developed as a core component of my BSc Database and Information Management Systems module. The documentation below has been updated for portfolio presentation to highlight the data engineering pipeline and strategic business outcomes.
+
+## Summary
+This project provides a data-driven web application designed to optimise operational decision-making for movie festival organisers. By extracting and analysing historical sentiment data (over 1 million records), the platform allows non-technical stakeholders to easily query movie popularity metrics to make informed scheduling and acquisition decisions.
+
+## Tech Stack
+* **Data Engineering / ETL:** Python, MySQL, Excel Power Query
+* **Infrastructure:** Docker, Docker Compose
+* **Frontend & Visualisation:** JavaScript, HTML/CSS
+* **Analysis:** SQL, scikit-learn
+
+## Strategic Insights Generated
+* Identified that while the Drama genre contains the highest volume of total movies, the IMAX format drives the highest average box office revenue per genre, indicating a discrepancy between supply and profitability.
+* Isolated a distinct audience overlap, identifying that 20.2% of viewers assign high ratings to both the Children and Drama categories, allowing organisers to schedule contiguous screening blocks for this dual-target demographic.
+
+## Platform Features & UI
+1. **Interactive Data Discovery**
+
+The core dashboard allows users to query the database using complex, multi-variable filters (release year, runtime, and thematic tags). Individual movie records dynamically pull relational data, including directors, stars, and runtimes.
+
+![Interactive Dashboard UI](screenshot/dashboard.png)
+![Movie Details View](screenshot/movie-details.png)
+
+2. **Market Intelligence**
+
+The platform aggregates macro-level trends into automated bar charts detailing total movies per genre, average box office revenue, and a polarisation metric. Users can drill down to view granular star-rating distributions per genre.
+
+![Macro Popularity Reporting](screenshot/popularity-report-2.png)
+![Granular Rating Distribution](screenshot/rating-distribution-by-genre-2.png)
+
+3. **Audience Segmentation & Behavioral Profiling**
+
+A 2x2 matrix tool enables cross-genre audience segmentation to identify overlapping cohorts. The system also maps user personality traits (Conscientiousness, Openness, Extraversion) to preferred genres via radar charts and tracks individual viewer rating histories.
+
+![Cross-Genre Audience Matrix](screenshot/analysis-rating-analysis-2.png)
+![Psychological Trait Radar Chart](screenshot/viewer-personality.png)
+![Individual Viewer Tracking Plot](screenshot/viewer-rating-history-2.png)
+
+4. **Predictive Analytics & Custom Scheduling**
+
+A predictive engine forecasts anticipated user ratings for unreleased movies based on genre and user tags. Users can create custom scheduling lists for event planning.
+
+![Predictive Rating Engine](screenshot/predict-ratings.png)
+![Custom List](screenshot/my-list.png)
+
+## Data Architecture
 ![ERD](backend/database/ERD-v2-Normalised.png)
 
-# Setup
+## Data Cleaning Processes
+Prior to loading the data into the MySQL database, the raw CSVs underwent rigorous cleaning using Excel. Key steps included:
+* Temporal Standardisation: Converted raw UNIX epoch timestamps across all datasets into standardised `yyyy-mm-dd hh:mm:ss` formats.
+* Schema Normalisation: Deconstructed flat, delimited genre strings into relational mapping tables and resolved outdated external referential IDs to ensure valid SQL joins.
+* (Detailed process can be found [here](backend/database/dataCleaning.md))
+
+## Technical Implementation & Deployment 
 1. Create a file named `.env` in the root directory.
 
 Example:
@@ -31,7 +82,8 @@ Depending on your hardware, it might take up to 20 minutes to initialise the dat
 
 After finish, webpage can be accessed through http://localhost:5173/.
 
-4. You should expect the following number of records for each of the entity if the setup is correct:
+## Data Validation
+You should expect the following number of records for each of the entity if the setup is correct:
 ```
 mysql> SELECT 'directors' AS table_name, COUNT(*) AS `rows` FROM directors
     -> UNION ALL SELECT 'genres', COUNT(*) FROM genres
@@ -86,6 +138,3 @@ mysql> SELECT * FROM personality_rating LIMIT 5;
 +----------+----------------------------------+---------+--------+---------------------+
 5 rows in set (0.00 sec)
 ```
-
-# Data Cleaning Processes 
-([link](backend/database/dataCleaning.md))
